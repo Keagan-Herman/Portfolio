@@ -3,12 +3,21 @@
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import contentData from "@/data/content.json";
 import { Content } from "@/types/content";
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef } from "react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
 const content = contentData as Content;
 
 const SPRING = { duration: 1.2, ease: [0.16, 1, 0.3, 1] as const };
+
+const HERO_DATE = new Date().toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }).toUpperCase();
+
+const HERO_STATS: [string, string][] = [
+  ["Years in production", "2+"],
+  ["Institutions served", "200+"],
+  ["Live systems shipped", "5"],
+  ["Discipline", "Full stack"],
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -50,13 +59,8 @@ const inkPressVariants = {
 };
 
 export function HeroSection() {
-  const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -105,11 +109,8 @@ export function HeroSection() {
 
         <motion.div variants={itemVariants} className="text-right space-y-1">
           <span className="mono-label block opacity-30 text-[0.6rem]">Date Shipped</span>
-          <span className="mono-label block">
-            {mounted
-              ? new Date().toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }).toUpperCase()
-              : "JAN 2025" // Fallback to avoid shift
-            }
+          <span className="mono-label block" suppressHydrationWarning>
+            {HERO_DATE}
           </span>
         </motion.div>
       </motion.div>
@@ -214,12 +215,7 @@ export function HeroSection() {
           </motion.p>
 
           <motion.div variants={itemVariants} className="mt-10 border-t border-ink/10">
-            {[
-              ["Years in production", "2+"],
-              ["Institutions served", "200+"],
-              ["Live systems shipped", "5"],
-              ["Discipline", "Full stack"],
-            ].map(([label, value]) => (
+            {HERO_STATS.map(([label, value]) => (
               <div
                 key={label}
                 className="flex items-baseline justify-between py-3 border-b border-ink/[0.07]"

@@ -15,7 +15,7 @@ const playfair = Playfair_Display({
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "700"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
@@ -23,7 +23,7 @@ const cormorant = Cormorant_Garamond({
 
 const dmMono = DM_Mono({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500"],
   variable: "--font-dm-mono",
   display: "swap",
 });
@@ -37,14 +37,6 @@ export const metadata: Metadata = {
     description: "Full-stack software engineer with production systems serving 200+ institutions.",
     url: 'https://keagan-herman.vercel.app',
     siteName: 'Keagan Herman Portfolio',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Keagan Herman — Software Engineer',
-      },
-    ],
     locale: 'en_GB',
     type: "website",
   },
@@ -52,7 +44,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Keagan Herman — Software Engineer",
     description: "Full-stack software engineer with production systems serving 200+ institutions.",
-    images: ['/og-image.png'],
   },
 };
 

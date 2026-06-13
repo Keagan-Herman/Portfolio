@@ -12,17 +12,6 @@ export function EducationSection() {
 
   return (
     <section id="education" className="relative z-10 bg-ink text-paper py-24 md:py-40 px-8 md:px-24 overflow-hidden">
-      {/* Ink Spread Entry Animation */}
-      {!shouldReduceMotion && (
-        <motion.div
-          initial={{ clipPath: "polygon(0 0, 100% 0, 100% 0, 0 0)" }}
-          whileInView={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
-          viewport={{ once: true }}
-          transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0 bg-ink"
-        />
-      )}
-
       <div className="max-w-screen-xl mx-auto relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
 
@@ -58,11 +47,20 @@ export function EducationSection() {
             <p
               className="font-playfair text-paper/80 leading-[1.35]"
               style={{ fontSize: "clamp(1.3rem, 2.2vw, 2rem)" }}
-              dangerouslySetInnerHTML={{ __html: edu.ethos.replace(
-                "Production systems gave me the judgment.",
-                "<em>Production systems gave me the judgment.</em>"
-              )}}
-            />
+            >
+              {(() => {
+                const emphasis = "Production systems gave me the judgment.";
+                const idx = edu.ethos.indexOf(emphasis);
+                if (idx === -1) return edu.ethos;
+                return (
+                  <>
+                    {edu.ethos.slice(0, idx)}
+                    <em>{emphasis}</em>
+                    {edu.ethos.slice(idx + emphasis.length)}
+                  </>
+                );
+              })()}
+            </p>
             <p className="font-cormorant italic text-paper/40 mt-8 leading-[1.7]" style={{ fontSize: "1rem" }}>
               Within 2 years of graduating I was the sole developer on two live systems
               serving hundreds of real clients. That&apos;s the education that counts.

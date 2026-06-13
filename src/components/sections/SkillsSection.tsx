@@ -69,7 +69,7 @@ export function SkillsSection() {
               data-hover
             >
               {/* Row Highlight */}
-              <div className="absolute inset-0 bg-[#ece6d8] -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out z-0" />
+              <div className="absolute inset-0 bg-cream -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out z-0" />
 
               {/* Category Column */}
               <div className="relative z-10 p-8 border-r border-ink/10 flex flex-col justify-between">

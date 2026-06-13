@@ -50,7 +50,7 @@ export function ProjectsSection() {
 
         {content.projects.map((project, i) => {
           const isLinked = !!project.url && project.url !== "#";
-          const Wrapper = isLinked ? "a" : "div";
+          const Wrapper = (isLinked ? "a" : "div") as React.ElementType;
           const wrapperProps = isLinked
             ? { href: project.url, target: "_blank", rel: "noopener noreferrer" }
             : {};
@@ -66,11 +66,10 @@ export function ProjectsSection() {
               onMouseLeave={() => setHoveredId(null)}
             >
               <Wrapper
-                {...(wrapperProps as any)}
+                {...wrapperProps}
                 className="group grid grid-cols-[60px_1fr] md:grid-cols-[100px_1fr_280px] border-t border-ink/10
                            relative transition-colors duration-200 cursor-pointer overflow-hidden"
                 data-hover
-
               >
                 {/* Framer Motion Shared Hover Background */}
                 <AnimatePresence>
@@ -80,7 +79,7 @@ export function ProjectsSection() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      className="absolute inset-0 bg-[#ece6d8] z-0"
+                      className="absolute inset-0 bg-cream z-0"
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     />
                   )}

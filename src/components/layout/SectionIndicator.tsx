@@ -71,7 +71,7 @@ export function SectionIndicator() {
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -10 }}
-                    className="mono-label absolute right-10 text-[10px] text-terracotta font-bold"
+                    className="mono-label absolute right-10 text-[10px] text-paper font-bold"
                   >
                     {label}
                   </motion.span>
@@ -82,7 +82,7 @@ export function SectionIndicator() {
               <div
                 className={`w-2 h-2 rounded-full border-2 transition-all duration-500 ease-in-out ${
                   isActive
-                    ? "bg-terracotta border-terracotta scale-125"
+                    ? "bg-paper border-paper scale-125"
                     : "bg-transparent border-paper/30 group-hover:border-paper group-hover:scale-110"
                 }`}
               />

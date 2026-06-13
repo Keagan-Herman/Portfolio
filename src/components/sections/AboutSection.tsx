@@ -7,6 +7,36 @@ import { Content } from "@/types/content";
 
 const content = contentData as Content;
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+const aboutContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.15, delayChildren: 0.8 },
+  },
+};
+
+const aboutLabelVariants = {
+  hidden: { opacity: 0, y: 15 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+};
+
+const aboutHeadingVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: EASE } },
+};
+
+const aboutCalloutVariants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: EASE } },
+};
+
+const aboutParagraphVariants = {
+  hidden: { opacity: 0, y: 15 },
+  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: EASE } },
+};
+
 export function AboutSection() {
   const containerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -22,15 +52,6 @@ export function AboutSection() {
       ref={containerRef}
       className="relative z-10 bg-ink text-paper py-24 md:py-40 px-8 md:px-24 overflow-hidden"
     >
-      {/* Ink Spread Entry Animation */}
-      <motion.div
-        initial={{ clipPath: "circle(0% at 50% 50%)" }}
-        whileInView={{ clipPath: "circle(150% at 50% 50%)" }}
-        viewport={{ once: true }}
-        transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute inset-0 bg-ink"
-      />
-
       <div className="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-12 md:gap-24 items-start relative z-10">
 
         {/* Left — ghost label */}
@@ -57,36 +78,20 @@ export function AboutSection() {
 
         {/* Right — content */}
         <motion.div
-
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: {
-                staggerChildren: 0.15,
-                delayChildren: 0.8, // Wait for ink spread to start appearing
-              }
-            }
-          }}
+          variants={aboutContainerVariants}
         >
           <motion.span
-            variants={{
-              hidden: { opacity: 0, y: 15 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
-            }}
+            variants={aboutLabelVariants}
             className="mono-label text-terracotta block mb-6"
           >
             Biography
           </motion.span>
 
           <motion.h2
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } }
-            }}
+            variants={aboutHeadingVariants}
             className="font-playfair italic font-normal text-paper leading-[1.1] mb-10 tracking-[-0.02em]"
             style={{ fontSize: "clamp(1.8rem, 3vw, 3rem)", textWrap: "balance" } as React.CSSProperties}
           >
@@ -95,10 +100,7 @@ export function AboutSection() {
 
           {/* Callout block */}
           <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 10 },
-              visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } }
-            }}
+            variants={aboutCalloutVariants}
             className="border-t border-b border-paper/10 py-8 mb-12"
           >
             <p
@@ -113,10 +115,7 @@ export function AboutSection() {
           <div className="space-y-8">
             {content.about.body.map((paragraph, i) => (
               <motion.p
-                variants={{
-                  hidden: { opacity: 0, y: 15 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } }
-                }}
+                variants={aboutParagraphVariants}
                 key={i}
                 className="font-cormorant text-paper/75 leading-[1.9]"
                 style={{ fontSize: "clamp(1.05rem, 1.4vw, 1.25rem)" }}

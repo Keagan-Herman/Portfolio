@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useSpring, useMotionValue, AnimatePresence } from "framer-motion";
 
 export function CustomCursor() {
@@ -8,7 +8,8 @@ export function CustomCursor() {
   const [isVisible, setIsVisible] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
-  const [magneticElement, setMagneticElement] = useState<HTMLElement | null>(null);
+  const isVisibleRef = useRef(false);
+  const magneticElementRef = useRef<HTMLElement | null>(null);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -30,15 +31,13 @@ export function CustomCursor() {
     if (isTouchDevice) return;
 
     const handleMouseMove = (e: MouseEvent) => {
-      if (magneticElement) {
-        const rect = magneticElement.getBoundingClientRect();
+      const magEl = magneticElementRef.current;
+      if (magEl) {
+        const rect = magEl.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
-
-        // Pull towards center
         const distanceX = e.clientX - centerX;
         const distanceY = e.clientY - centerY;
-
         mouseX.set(centerX + distanceX * 0.35);
         mouseY.set(centerY + distanceY * 0.35);
       } else {
@@ -46,7 +45,10 @@ export function CustomCursor() {
         mouseY.set(e.clientY);
       }
 
-      if (!isVisible) setIsVisible(true);
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true;
+        setIsVisible(true);
+      }
     };
 
     const handleMouseOver = (e: MouseEvent) => {
@@ -55,13 +57,19 @@ export function CustomCursor() {
       const magnetic = target.closest('[data-magnetic]');
 
       setIsHovering(!!interactive);
-      setMagneticElement(magnetic as HTMLElement);
+      magneticElementRef.current = magnetic as HTMLElement | null;
     };
 
     const handleMouseDown = () => setIsClicking(true);
     const handleMouseUp = () => setIsClicking(false);
-    const handleMouseLeaveWindow = () => setIsVisible(false);
-    const handleMouseEnterWindow = () => setIsVisible(true);
+    const handleMouseLeaveWindow = () => {
+      isVisibleRef.current = false;
+      setIsVisible(false);
+    };
+    const handleMouseEnterWindow = () => {
+      isVisibleRef.current = true;
+      setIsVisible(true);
+    };
 
     window.addEventListener("mousemove", handleMouseMove);
     window.addEventListener("mouseover", handleMouseOver);
@@ -78,7 +86,7 @@ export function CustomCursor() {
       document.removeEventListener("mouseleave", handleMouseLeaveWindow);
       document.removeEventListener("mouseenter", handleMouseEnterWindow);
     };
-  }, [mouseX, mouseY, isVisible, magneticElement]);
+  }, []);
 
   if (isTouch) return null;
 
@@ -145,7 +153,7 @@ export function CustomCursor() {
 
       {/* Magnetic Label (Experimental) */}
       <AnimatePresence>
-        {isHovering && magneticElement && (
+        {isHovering && magneticElementRef.current && (
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}

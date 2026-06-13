@@ -7,6 +7,12 @@ import { Content } from "@/types/content";
 
 const content = contentData as Content;
 
+const EXTERNAL_PROTOCOLS = ["https://", "http://"];
+
+function isExternalUrl(url: string) {
+  return EXTERNAL_PROTOCOLS.some((p) => url.startsWith(p));
+}
+
 export function ContactSection() {
   return (
     <section id="contact" className="relative z-10 py-24 md:py-48 px-8 md:px-24 bg-paper overflow-hidden">
@@ -42,8 +48,7 @@ export function ContactSection() {
               </p>
               <div className="h-px w-24 bg-terracotta/40" />
               <p className="font-dm-mono text-sm opacity-40 uppercase tracking-widest leading-loose">
-                Availability: Open to new opportunities<br />
-                Status: Open to Collaboration
+                Open to new opportunities and collaboration.
               </p>
             </div>
           </motion.div>
@@ -61,16 +66,30 @@ export function ContactSection() {
 
             <div className="relative bg-[#fcfaf5] border border-ink/8 p-12 md:p-16">
               {/* Card Texture Overlay */}
-              <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('/textures/paper-fibers.png')]" />
+              <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('/textures/paper-fibers.webp')]" />
 
-              <div className="space-y-12">
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={{
+                  hidden: {},
+                  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.3 } },
+                }}
+                className="space-y-12"
+              >
                 {content.contact.links.map((link, i) => (
-                  <a
+                  <motion.a
                     key={link.label}
                     href={link.url}
-                    className="group flex flex-col gap-2 transition-transform hover:-translate-y-1"
+                    target={isExternalUrl(link.url) ? "_blank" : undefined}
+                    rel={isExternalUrl(link.url) ? "noopener noreferrer" : undefined}
+                    variants={{
+                      hidden: { opacity: 0, y: 12 },
+                      visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+                    }}
+                    className="group flex flex-col gap-2 [@media(hover:hover)]:hover:-translate-y-1 transition-transform"
                     data-hover
-
                   >
                     <div className="flex items-end justify-between border-b border-ink/10 pb-4">
                       <span className="mono-label text-[0.65rem] opacity-30 uppercase tracking-[0.2em]">0{i+1} — {link.label}</span>
@@ -79,9 +98,9 @@ export function ContactSection() {
                     <div className="font-playfair font-bold text-3xl md:text-4xl tracking-tight group-hover:text-terracotta transition-colors">
                       {link.detail}
                     </div>
-                  </a>
+                  </motion.a>
                 ))}
-              </div>
+              </motion.div>
 
               {/* Card Footer Decorative */}
               <div className="mt-16 flex items-center justify-between opacity-20">

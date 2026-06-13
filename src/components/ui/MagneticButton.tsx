@@ -22,16 +22,13 @@ export function MagneticButton({ children, className, href, onClick }: MagneticB
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const { clientX, clientY } = e;
-    const { left, top, width, height } = ref.current?.getBoundingClientRect() || { left: 0, top: 0, width: 0, height: 0 };
+    const { left, top, width, height } = ref.current?.getBoundingClientRect() ?? { left: 0, top: 0, width: 0, height: 0 };
 
     const centerX = left + width / 2;
     const centerY = top + height / 2;
 
-    const deltaX = clientX - centerX;
-    const deltaY = clientY - centerY;
-
-    x.set(deltaX * 0.35);
-    y.set(deltaY * 0.35);
+    x.set((clientX - centerX) * 0.35);
+    y.set((clientY - centerY) * 0.35);
   };
 
   const handleMouseLeave = () => {
@@ -39,15 +36,16 @@ export function MagneticButton({ children, className, href, onClick }: MagneticB
     y.set(0);
   };
 
+  const focusClass = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta";
+
   const content = (
     <motion.div
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{
-        x: springX,
-        y: springY,
-      }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ type: "spring", stiffness: 400, damping: 17 }}
+      style={{ x: springX, y: springY }}
       className="relative z-10"
       data-magnetic
     >
@@ -57,14 +55,14 @@ export function MagneticButton({ children, className, href, onClick }: MagneticB
 
   if (href) {
     return (
-      <a href={href} className={className} onClick={onClick}>
+      <a href={href} className={`${className ?? ""} ${focusClass}`} onClick={onClick}>
         {content}
       </a>
     );
   }
 
   return (
-    <button type="button" onClick={onClick} className={className}>
+    <button type="button" onClick={onClick} className={`${className ?? ""} ${focusClass}`}>
       {content}
     </button>
   );

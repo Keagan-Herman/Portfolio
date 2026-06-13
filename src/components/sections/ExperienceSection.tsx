@@ -7,6 +7,8 @@ import { Content } from "@/types/content";
 
 const content = contentData as Content;
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export function ExperienceSection() {
   const containerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -20,7 +22,7 @@ export function ExperienceSection() {
     <section
       id="experience"
       ref={containerRef}
-      className="relative z-10 bg-[#ece6d8] py-24 md:py-40 px-8 md:px-24"
+      className="relative z-10 bg-cream py-24 md:py-40 px-8 md:px-24"
     >
       <div className="max-w-screen-xl mx-auto">
 
@@ -160,7 +162,7 @@ export function ExperienceSection() {
         {/* Section Footer - Ledger Metadata */}
         <div className="mt-12 flex flex-wrap justify-between items-end gap-8 opacity-30">
           <div className="mono-label text-[0.65rem] tracking-widest uppercase">
-            End of Record // REF: {new Date().getFullYear()}-EXP-LOG
+            End of Record // REF: {CURRENT_YEAR}-EXP-LOG
           </div>
           <div className="flex gap-8">
             <div className="mono-label text-[0.65rem]">LAT: 33.9608° S</div>
