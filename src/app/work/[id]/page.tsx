@@ -62,9 +62,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 Private repo, walkthrough on request
               </span>
             )}
-            <a href={site.url} className="lift flex items-center rounded-full border border-ink px-[22px] py-3.5 text-sm font-medium text-ink no-underline">
-              {site.label}
-            </a>
+            {site && (
+              <a href={site.url} className="lift flex items-center rounded-full border border-ink px-[22px] py-3.5 text-sm font-medium text-ink no-underline">
+                {site.label}
+              </a>
+            )}
           </div>
         </div>
         {gallery.length > 0 && (

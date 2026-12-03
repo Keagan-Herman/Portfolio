@@ -4,7 +4,7 @@
   "location": "Gqeberha, South Africa",
   "availability": "Open to full-time roles",
   "intro": "Full-stack software engineer working in C#/.NET, TypeScript and REST APIs, with lead-developer experience on two production systems. I build with the precision of a star chart: measured, deliberate, made to be navigated.",
-  "tech": ["C# / .NET", "Blazor", "TypeScript", "Angular", "Next.js", "Flutter", "Kotlin", "REST APIs", "PostgreSQL", "Supabase", "Python", "Power BI", "Zoho Creator", "Three.js"],
+  "tech": ["C# / .NET", "Blazor", "TypeScript", "Angular", "Next.js", "Flutter", "Kotlin", "REST APIs", "PostgreSQL", "Supabase", "Python", "Power BI", "Zoho Creator", "Deluge", "CI/CD", "Three.js"],
   "projects": [
     {
       "id": "urban-x-properties",
@@ -58,6 +58,21 @@
         { "title": "Mobile layout", "src": "/projects/waveform-4.png" }
       ],
       "placeholder": null
+    },
+    {
+      "id": "jobhunter",
+      "num": "IV",
+      "sign": "PYXIS, THE COMPASS",
+      "title": "JobHunter",
+      "kind": "AI job-matching platform, personal project",
+      "description": "A full-stack job-hunting platform I built and run for myself. It pulls listings, scores each one against my personal profile, drafts tailored cover letters with an LLM and tracks every application through a pipeline. Live in production and in active use.",
+      "tags": ["Next.js", "TypeScript", "Supabase", "Groq API", "Resend", "Vercel"],
+      "outcome": null,
+      "repo": null,
+      "site": null,
+      "screenshot": null,
+      "gallery": [],
+      "placeholder": { "text": "PRIVATE BUILD", "tint": "#1a1626", "line": "#7a5ca8", "label": "#d2b8f5" }
     }
   ],
   "about": {
@@ -81,7 +96,8 @@
       "points": [
         "Lead developer on two production systems, owning architecture, feature delivery and ongoing maintenance.",
         "Web and mobile applications in C#/.NET, Flutter and Kotlin, with REST APIs over PostgreSQL, MSSQL and non-relational databases.",
-        "Integrated IoT devices into existing application infrastructure."
+        "Integrated IoT devices into existing application infrastructure.",
+        "Worked with product managers and QA through code reviews, testing and CI/CD pipelines, shipping responsive interfaces across platforms."
       ]
     },
     {
@@ -90,8 +106,9 @@
       "org": "Coega Development Corporation",
       "points": [
         "Led a full rebuild of the corporate website in Next.js and TypeScript.",
+        "Maintained the intranet and public-facing websites, and turned stakeholder requirements into site improvements.",
         "Built Power BI dashboards from internal and external stakeholder data.",
-        "Built a proof-of-concept Python AI chatbot for internal information queries."
+        "Built a proof-of-concept Python AI chatbot for internal information queries, designed to specification but not deployed."
       ]
     },
     {

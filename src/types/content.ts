@@ -13,7 +13,7 @@ export interface Project {
   tags: string[];
   outcome: string | null;
   repo: Link | null;
-  site: Link;
+  site: Link | null;
   screenshot: string | null;
   gallery: { title: string; src: string }[];
   placeholder: { text: string; tint: string; line: string; label: string } | null;
