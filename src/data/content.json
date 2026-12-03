@@ -3,8 +3,8 @@
   "role": "Software Engineer",
   "location": "Gqeberha, South Africa",
   "availability": "Open to full-time roles",
-  "intro": "Full-stack software engineer working in C#/.NET, TypeScript and REST APIs, with lead-developer experience on two production systems. I build with the precision of a star chart: measured, deliberate, made to be navigated.",
-  "tech": ["C# / .NET", "Blazor", "TypeScript", "Angular", "Next.js", "Flutter", "Kotlin", "REST APIs", "PostgreSQL", "Supabase", "Python", "Power BI", "Zoho Creator", "Deluge", "CI/CD", "Three.js"],
+  "intro": "Full-stack software engineer working in C#/.NET, TypeScript and REST APIs, currently lead engineer on a UK client portal through IGH, after two years as sole developer on two production systems. I build with the precision of a star chart: measured, deliberate, made to be navigated.",
+  "tech": ["C# / .NET", "Blazor", "TypeScript", "Angular", "Next.js", "Flutter", "Kotlin", "REST APIs", "PostgreSQL", "PostGIS", "Supabase", "Python", "Power BI", "Zoho Creator", "Deluge", "CI/CD", "Three.js"],
   "projects": [
     {
       "id": "urban-x-properties",
@@ -65,7 +65,7 @@
       "sign": "PYXIS, THE COMPASS",
       "title": "JobHunter",
       "kind": "AI job-matching platform, personal project",
-      "description": "A local-first, single-user job-hunting tool I built and run for myself. Import a CV, then it scans Adzuna and JSearch, scores each listing against your profile, drafts a tailored cover letter with an LLM and tracks every application through a pipeline. The live demo needs no sign-up: try it with a sample CV.",
+      "description": "A local-first, single-user job-hunting tool I built and run for myself. Import a CV, then it scans Adzuna and JSearch, scores each listing against your profile, drafts a tailored cover letter with an LLM and tracks every application through a pipeline. A calibration layer adjusts future scoring from the roles you apply to or skip, backed by a Jest test suite and CI. The live demo needs no sign-up: try it with a sample CV.",
       "tags": ["Next.js", "TypeScript", "SQLite", "Turso", "Drizzle", "Groq API", "Resend", "Vercel"],
       "outcome": "A single scan pulled 60 listings and saved the 12 best matches, each scored against the profile.",
       "repo": { "url": "https://github.com/Keagan-Herman/jobhunter", "label": "View on GitHub" },
@@ -83,7 +83,7 @@
     "headline": "I build for the browser and the phone, and I treat every build like a chart:",
     "headlineEm": "plotted before it is sailed.",
     "body": [
-      "I'm a full-stack software engineer based in Gqeberha, South Africa. At IOSYSTEMS I was lead developer on two production systems, owning the architecture, the feature roadmap and the maintenance that comes after launch.",
+      "I'm a full-stack software engineer based in Gqeberha, South Africa. I'm currently lead engineer on contract for Industrial Growth Hub (IGH), owning the architecture and delivery of a UK client portal and public website. Before that I was the sole developer on two production systems at IOSYSTEMS, a nationwide library platform and an agricultural logistics suite.",
       "I work across C#/.NET and TypeScript on the web, Flutter and Kotlin on mobile, and the APIs and databases underneath, including IoT hardware feeding live data into apps. Lately I've been building AI-integrated tools and low-code automation in Zoho Creator."
     ]
   },
@@ -94,14 +94,27 @@
   ],
   "experience": [
     {
+      "when": "JUN 2026 TO PRESENT",
+      "title": "Lead Software Engineer (Contract)",
+      "org": "Industrial Growth Hub (IGH)",
+      "points": [
+        "Lead engineer owning technical direction, architecture and delivery on client projects.",
+        "Leading a UK pre-employment screening platform: candidate portal, client portal and admin system with role-based access, two-factor authentication, audit logging and UK GDPR requirements, plus a new public website. Production release scheduled for February 2027.",
+        "Run an agentic AI workflow with Claude Code: scope work into tasks for AI agents, then handle diagnostics and code review personally before anything ships.",
+        "Agree requirements, phasing and milestones directly with the client across MVP and full-production phases."
+      ]
+    },
+    {
       "when": "SEPT 2024 TO APR 2026",
       "title": "Software Engineer",
       "org": "IOSYSTEMS",
       "points": [
-        "Lead developer on two production systems, owning architecture, feature delivery and ongoing maintenance.",
-        "Web and mobile applications in C#/.NET, Flutter and Kotlin, with REST APIs over PostgreSQL, MSSQL and non-relational databases.",
-        "Integrated IoT devices into existing application infrastructure.",
-        "Worked with product managers and QA through code reviews, testing and CI/CD pipelines, shipping responsive interfaces across platforms."
+        "Sole developer on two inherited production systems: a nationwide library management platform (200+ institutions) and an agricultural logistics suite.",
+        "Extended the library platform with authentication, role management, front-end modernisation and client-specified features on a single central C#/.NET system.",
+        "Built two Flutter apps from scratch for the agricultural client (Riverpod), integrating with legacy schemas and RFID data over REST APIs for livestock tracking, inventory and field operations.",
+        "Built a geospatial web app on PostGIS and .NET, rendering farm and land boundaries from South African Surveyor General data.",
+        "Managed PostgreSQL and MSSQL databases: schema design, index tuning, query optimisation and migrations on legacy systems inherited without documentation.",
+        "Gathered requirements directly from clients, maintained CI/CD pipelines and ran code reviews across both systems."
       ]
     },
     {
