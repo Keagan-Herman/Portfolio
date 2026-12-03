@@ -18,7 +18,7 @@ Sharp, ambitious, direct. The voice already present in the copy ("I own the outc
 
 ## Anti-references
 
-- Generic developer portfolio: dark mode, neon accent colors, particle/canvas hero backgrounds, GitHub contribution graphs as hero content, terminal-text animations. Anything that reads "frontend dev showcase" rather than "engineer who ships production systems".
+- Generic developer portfolio: neon accent colors, generic particle/canvas backgrounds, GitHub contribution graphs as hero content, terminal-text animations. Anything that reads "frontend dev showcase" rather than "engineer who ships production systems". (A dark hero is allowed when it carries the Observatorium star-chart concept.)
 - SaaS landing page aesthetic: feature grids, gradient headline text, hero-metric templates with big numbers + small labels arranged in stat blocks, "supercharge / leverage / seamless" copy cadence, prominent CTA blocks with rounded pill buttons.
 - Maximalist or visually chaotic: competing motion systems, overlapping type at multiple weights, loud color clashes, decorative elements fighting for attention. Ornament that exists only to demonstrate effort.
 

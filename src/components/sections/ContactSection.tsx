@@ -1,119 +1,48 @@
-"use client";
-
-import React from "react";
-import { motion } from "framer-motion";
-import contentData from "@/data/content.json";
-import { Content } from "@/types/content";
-
-const content = contentData as Content;
-
-const EXTERNAL_PROTOCOLS = ["https://", "http://"];
-
-function isExternalUrl(url: string) {
-  return EXTERNAL_PROTOCOLS.some((p) => url.startsWith(p));
-}
+import content from "@/data/content.json";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 export function ContactSection() {
+  const { email, links } = content.contact;
+
   return (
-    <section id="contact" className="relative z-10 py-24 md:py-48 px-8 md:px-24 bg-paper overflow-hidden">
-      {/* Background flourish - large ghost initials */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-playfair font-black text-[30vw] opacity-[0.03] select-none pointer-events-none"
-        style={{ filter: "url(#letterpress)" }}
+    <section className="relative overflow-hidden bg-ink text-parchment">
+      <svg
+        className="anim-spin absolute -top-[120px] -right-[220px] size-[760px] opacity-35"
+        viewBox="0 0 600 600"
+        aria-hidden="true"
       >
-        {content.firstName[0]}{content.lastName[0]}
+        <circle cx="300" cy="300" r="290" className="fill-none stroke-bronze" />
+        <circle cx="300" cy="300" r="270" className="fill-none stroke-bronze" strokeWidth="14" strokeDasharray="1 7" />
+        <circle cx="300" cy="300" r="190" className="fill-none stroke-bronze" strokeDasharray="3 10" />
+        <path d="M300 10 V590 M10 300 H590" className="stroke-umber" />
+      </svg>
+      <div className="relative mx-auto flex max-w-[1240px] flex-col gap-10 px-12 pt-24 pb-24">
+        <SectionLabel numeral="IV." tone="dark">CONTACT · NUNTIUS</SectionLabel>
+        <h1 className="reveal font-display text-[length:clamp(56px,8vw,120px)] leading-[0.9] font-medium">
+          Let&apos;s chart
+          <br />
+          <em className="text-gold">what comes next</em>
+          <span className="text-ember">.</span>
+        </h1>
+        <p className="reveal max-w-[560px] text-lg leading-relaxed text-gold">
+          I&apos;m open to full-time developer roles. If your team is hiring, I&apos;d like to hear about it.
+        </p>
+        <a
+          href={`mailto:${email}`}
+          className="reveal link-underline self-start pb-1.5 font-display text-[length:clamp(28px,3.4vw,44px)] text-gold no-underline italic"
+        >
+          {email}
+        </a>
+        <ul className="reveal flex flex-wrap gap-3">
+          {links.map((link) => (
+            <li key={link.url}>
+              <a href={link.url} className="lift flex items-center rounded-full border border-bronze px-6 py-3.5 text-sm text-parchment no-underline">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      <div className="max-w-screen-xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-
-          {/* Left — Narrative Sign-off */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="mono-label text-terracotta mb-6 tracking-[0.4em] uppercase text-xs">Conclusion</div>
-            <h2
-              className="font-playfair font-black leading-[0.85] tracking-[-0.03em] mb-8"
-              style={{ fontSize: "clamp(3rem, 7vw, 6rem)", textWrap: "balance" } as React.CSSProperties}
-            >
-              Let&apos;s<br />
-              <span className="italic font-normal">Connect.</span>
-            </h2>
-            <div className="space-y-6 max-w-md">
-              <p className="font-cormorant text-2xl leading-relaxed text-ink/70">
-                Whether you have a specific project in mind or just want to discuss the finer points of editorial design and systems architecture.
-              </p>
-              <div className="h-px w-24 bg-terracotta/40" />
-              <p className="font-dm-mono text-sm opacity-40 uppercase tracking-widest leading-loose">
-                Open to new opportunities and collaboration.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Right — The Letterpress Card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="relative"
-          >
-            {/* Card Shadow/Depth Effect */}
-            <div className="absolute inset-4 bg-ink/5 blur-3xl rounded-xl -rotate-2" />
-
-            <div className="relative bg-[#fcfaf5] border border-ink/8 p-12 md:p-16">
-              {/* Card Texture Overlay */}
-              <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('/textures/paper-fibers.webp')]" />
-
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={{
-                  hidden: {},
-                  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.3 } },
-                }}
-                className="space-y-12"
-              >
-                {content.contact.links.map((link, i) => (
-                  <motion.a
-                    key={link.label}
-                    href={link.url}
-                    target={isExternalUrl(link.url) ? "_blank" : undefined}
-                    rel={isExternalUrl(link.url) ? "noopener noreferrer" : undefined}
-                    variants={{
-                      hidden: { opacity: 0, y: 12 },
-                      visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
-                    }}
-                    className="group flex flex-col gap-2 [@media(hover:hover)]:hover:-translate-y-1 transition-transform"
-                    data-hover
-                  >
-                    <div className="flex items-end justify-between border-b border-ink/10 pb-4">
-                      <span className="mono-label text-[0.65rem] opacity-30 uppercase tracking-[0.2em]">0{i+1} — {link.label}</span>
-                      <span className="text-terracotta opacity-0 group-hover:opacity-100 transition-opacity duration-300">↗</span>
-                    </div>
-                    <div className="font-playfair font-bold text-3xl md:text-4xl tracking-tight group-hover:text-terracotta transition-colors">
-                      {link.detail}
-                    </div>
-                  </motion.a>
-                ))}
-              </motion.div>
-
-              {/* Card Footer Decorative */}
-              <div className="mt-16 flex items-center justify-between opacity-20">
-                <div className="w-12 h-12 border border-ink flex items-center justify-center font-playfair font-bold text-xl">
-                  {content.firstName[0]}
-                </div>
-                <div className="mono-label text-[0.6rem] tracking-[0.3em] uppercase">Private Correspondence</div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
     </section>
   );
 }

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Keagan Herman — Software Engineer";
+export const alt = "Keagan Herman | Software Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,16 +15,16 @@ export default function OgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#111009",
+          backgroundColor: "#231e11",
           padding: "72px 80px",
           fontFamily: "serif",
         }}
       >
         {/* Top rule */}
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ width: 40, height: 1, backgroundColor: "#c8381a" }} />
-          <span style={{ color: "#c8381a", fontSize: 11, letterSpacing: "0.3em", fontFamily: "monospace" }}>
-            PORTFOLIO — PORT ELIZABETH, SA
+          <div style={{ width: 40, height: 1, backgroundColor: "#c4573a" }} />
+          <span style={{ color: "#c4573a", fontSize: 11, letterSpacing: "0.3em", fontFamily: "monospace" }}>
+            PORTFOLIO · GQEBERHA, SA
           </span>
         </div>
 
@@ -35,7 +35,7 @@ export default function OgImage() {
               fontSize: 96,
               fontWeight: 900,
               lineHeight: 0.85,
-              color: "#f4efe4",
+              color: "#f5efd8",
               letterSpacing: "-0.03em",
             }}
           >
@@ -48,7 +48,7 @@ export default function OgImage() {
               lineHeight: 0.85,
               color: "transparent",
               letterSpacing: "-0.03em",
-              WebkitTextStroke: "2px rgba(244,239,228,0.6)",
+              WebkitTextStroke: "2px rgba(245,239,216,0.6)",
             }}
           >
             Herman
@@ -57,7 +57,7 @@ export default function OgImage() {
             style={{
               marginTop: 24,
               fontSize: 22,
-              color: "rgba(244,239,228,0.5)",
+              color: "rgba(245,239,216,0.5)",
               fontStyle: "italic",
               letterSpacing: "-0.01em",
             }}
@@ -72,7 +72,7 @@ export default function OgImage() {
             style={{
               fontSize: 11,
               letterSpacing: "0.25em",
-              color: "rgba(244,239,228,0.25)",
+              color: "rgba(245,239,216,0.25)",
               fontFamily: "monospace",
             }}
           >
@@ -82,11 +82,11 @@ export default function OgImage() {
             style={{
               fontSize: 11,
               letterSpacing: "0.25em",
-              color: "rgba(244,239,228,0.25)",
+              color: "rgba(245,239,216,0.25)",
               fontFamily: "monospace",
             }}
           >
-            C# · .NET · Flutter · React
+            C# · .NET · TypeScript · REST APIs
           </div>
         </div>
       </div>

@@ -24,7 +24,7 @@ Required token categories: colors (semantic names with dark mode variants), spac
 
 ## Design Principles
 
-This project uses **Editorial** — do not introduce a competing principle.
+This project uses **Observatorium** (star-chart, gold and brass on charcoal and parchment, see CLAUDE.md). Do not introduce a competing principle.
 
 Pick one primary principle. Don't mix randomly.
 

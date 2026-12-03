@@ -1,125 +1,111 @@
 {
-  "firstName": "Keagan",
-  "lastName": "Herman",
-  "role": "Full-Stack Software Engineer",
-  "summary": "Sole lead developer on two live production systems serving 200+ institutions. I build things that handle real load, real users, and real consequences; then I make them beautiful.",
-
-  "about": {
-    "headline": "Two production systems. One developer. 200+ institutions depending on both.",
-    "callout": "The kind of engineer who inherits a legacy system on Monday and is shipping meaningful improvements by Friday, without hand-holding.",
-    "body": [
-      "At IOSYSTEMS, I became the sole developer on two production systems — a nationwide library management platform used by 200+ institutions and a full agricultural logistics suite with RFID/IoT integrations, geospatial mapping, and two Flutter mobile apps I built from scratch.",
-      "I work directly with clients, translate ambiguous requirements into clean architecture, and deliver across the full stack without needing the problem pre-solved for me.",
-      "Outside of client work, I build portfolio projects to push my frontend ceiling: GPU-accelerated audio visualisers, AI-powered job matching platforms, and cinematic UI experiments."
-    ]
-  },
-
-  "skills": [
-    {
-      "id": "languages",
-      "number": "01",
-      "title": "Languages",
-      "subtitle": "Core",
-      "tags": ["C# / .NET", "TypeScript", "JavaScript", "Dart / Flutter", "Kotlin", "Python", "HTML / CSS", "GLSL"]
-    },
-    {
-      "id": "frontend",
-      "number": "02",
-      "title": "Frontend",
-      "subtitle": "UI & Interaction",
-      "tags": ["React 18", "Next.js", "Three.js / R3F", "D3.js", "Framer Motion", "Tailwind CSS", "Blazor", "Web Audio API"]
-    },
-    {
-      "id": "backend",
-      "number": "03",
-      "title": "Backend & Data",
-      "subtitle": "Systems",
-      "tags": ["PostgreSQL", "PostGIS", "MSSQL", "Supabase", "REST API Design", "Zustand"]
-    },
-    {
-      "id": "infra",
-      "number": "04",
-      "title": "Infrastructure",
-      "subtitle": "Deployment & Tools",
-      "tags": ["Vercel", "CI/CD", "GitHub Actions", "Git", "Jest / RTL", "Power BI"]
-    },
-    {
-      "id": "mobile",
-      "number": "05",
-      "title": "Mobile",
-      "subtitle": "iOS & Android",
-      "tags": ["Flutter", "Dart", "Kotlin", "RFID / IoT", "Geospatial"]
-    },
-    {
-      "id": "ai",
-      "number": "06",
-      "title": "AI & Emerging",
-      "subtitle": "Applied Intelligence",
-      "tags": ["Groq API", "LLaMA 3.3", "Claude API", "WebGL / GLSL", "GPU Shaders"]
-    }
-  ],
-
-  "experience": [
-    {
-      "company": "IOSYSTEMS",
-      "role": "Software Engineer",
-      "period": "Sept 2024 - April 2026",
-      "description": "Sole developer on two inherited production systems — a nationwide library management platform (200+ institutions) and a full agricultural logistics suite.",
-      "highlights": [
-        "Built two Flutter mobile apps from scratch: livestock RFID tracking, inventory, field ops, and client data viewing.",
-        "Developed a geospatial mapping app using PostGIS and .NET, rendering South African Surveyor General polygon data.",
-        "Designed and maintained RESTful APIs across PostgreSQL, MSSQL, and PostGIS.",
-        "Engaged directly with clients to gather requirements; maintained CI/CD pipelines throughout."
-      ]
-    },
-    {
-      "company": "Coega Development Corporation",
-      "role": "Web Developer Intern",
-      "period": "Nov 2023 - Sept 2024",
-      "description": "Led a full rebuild of the corporate website in Next.js and TypeScript, replacing a legacy codebase.",
-      "highlights": [
-        "Built a Python-based AI chatbot to automate internal information queries.",
-        "Delivered Power BI dashboards consuming internal and external data sources.",
-        "Bridged communication between non-technical teams and development deliverables."
-      ]
-    }
-  ],
-
+  "name": { "first": "Keagan", "last": "Herman" },
+  "role": "Software Engineer",
+  "location": "Gqeberha, South Africa",
+  "availability": "Open to full-time roles",
+  "intro": "Full-stack software engineer working in C#/.NET, TypeScript and REST APIs, with lead-developer experience on two production systems. I build with the precision of a star chart: measured, deliberate, made to be navigated.",
+  "tech": ["C# / .NET", "Blazor", "TypeScript", "Angular", "Next.js", "Flutter", "Kotlin", "REST APIs", "PostgreSQL", "Supabase", "Python", "Power BI", "Zoho Creator", "Three.js"],
   "projects": [
     {
-      "id": "waveform",
-      "name": "Waveform",
-      "tagline": "GPU-accelerated music visualiser and discovery app.",
-      "description": "Zero-allocation 60fps audio pipeline bypassing React's component lifecycle entirely. Custom GLSL vertex and fragment shaders drive real-time 3D geometry morphing from live frequency data. Hybrid beat detection, D3.js force-directed genre graph, and dynamic album-art colour extraction.",
-      "tags": ["React 18", "Three.js / R3F", "GLSL", "Web Audio API", "D3.js", "Zustand", "Deezer API"],
-      "status": "Live",
-      "url": "https://github.com/Keagan-Herman/WaveForm"
+      "id": "urban-x-properties",
+      "num": "I",
+      "sign": "CAELUM, THE CHISEL",
+      "title": "Urban X Properties",
+      "kind": "Luxury real-estate website, client work",
+      "description": "A property site for a South African luxury real-estate agency: listings filterable by suburb, type, price and beds, agent profiles, a free-valuation lead form and a staff login. I took over the existing codebase.",
+      "tags": ["Next.js", "Google Analytics", "Responsive design"],
+      "outcome": "306 active users and 3.5K events in a single four-week window (22 Oct to 18 Nov), per Google Analytics.",
+      "repo": null,
+      "site": { "url": "https://urbanxproperties.co.za", "label": "urbanxproperties.co.za" },
+      "screenshot": "/projects/urbanx-desktop.png",
+      "gallery": [
+        { "title": "Home page and listing search", "src": "/projects/urbanx-1.png" },
+        { "title": "Home page on mobile", "src": "/projects/urbanx-4.png" },
+        { "title": "All properties with filters", "src": "/projects/urbanx-5.png" }
+      ],
+      "placeholder": null
     },
     {
-      "id": "jobhunter",
-      "name": "JobHunter",
-      "tagline": "AI-powered job matching platform — full stack, production deployed.",
-      "description": "Aggregates live listings from multiple job APIs, scores each role against a parsed CV using LLM inference (Groq / LLaMA 3.3 70B), generates context-aware cover letters, and tracks the full application pipeline. Behavioural calibration layer adjusts future scoring based on past decisions.",
-      "tags": ["Next.js 14", "TypeScript", "Supabase", "Groq / LLaMA 3.3", "Adzuna", "Resend", "Vercel"],
-      "status": "Live",
-      "url": "https://github.com/Keagan-Herman/jobhunter"
+      "id": "squad-hub",
+      "num": "II",
+      "sign": "ORION, THE HUNTER",
+      "title": "Squad Hub",
+      "kind": "Private training-squad web app, personal project",
+      "description": "A members-only app for my soccer-season training group: log sessions, comment on each other's work, share a group-session calendar and follow the training plans. Built on Next.js and Supabase with authenticated, invite-only access, and deployed on Vercel.",
+      "tags": ["Next.js", "Supabase", "Vercel", "Auth"],
+      "outcome": null,
+      "repo": { "url": "https://github.com/Keagan-Herman/Squad-Hub", "label": "View on GitHub" },
+      "site": { "url": "https://squad-hub-beige.vercel.app/", "label": "Live app (members only)" },
+      "screenshot": null,
+      "gallery": [],
+      "placeholder": { "text": "MEMBERS ONLY", "tint": "#122015", "line": "#4E7A2E", "label": "#C8E86A" }
+    },
+    {
+      "id": "waveform",
+      "num": "III",
+      "sign": "LYRA, THE LYRE",
+      "title": "WaveForm",
+      "kind": "Audio-reactive music visualiser, personal project",
+      "description": "A browser-based music visualiser: search a track and it renders in real time: spectrogram, frequency spectrum, a genre map of related tracks and several 3D visualiser modes on Three.js, including an “Ember” particle layer driven by curl noise in custom GLSL.",
+      "tags": ["React", "TypeScript", "Three.js", "React Three Fiber", "GLSL", "Zustand"],
+      "outcome": "Zero-allocation 60fps audio pipeline that bypasses React's component lifecycle.",
+      "repo": { "url": "https://github.com/Keagan-Herman/WaveForm", "label": "View on GitHub" },
+      "site": { "url": "https://wave-form-seven.vercel.app/", "label": "Live demo" },
+      "screenshot": "/projects/waveform-desktop.png",
+      "gallery": [
+        { "title": "Desktop layout", "src": "/projects/waveform-1.png" },
+        { "title": "Energy mode", "src": "/projects/waveform-2.png" },
+        { "title": "Mobile layout", "src": "/projects/waveform-4.png" }
+      ],
+      "placeholder": null
     }
   ],
-
-  "education": {
-    "institution": "IIE Varsity College",
-    "degree": "Diploma in Information Technology & Software Development",
-    "period": "2020 - 2022",
-    "ethos": "Formal training gave me the fundamentals. Production systems gave me the judgment."
+  "about": {
+    "headline": "I build for the browser and the phone, and I treat every build like a chart:",
+    "headlineEm": "plotted before it is sailed.",
+    "body": [
+      "I'm a full-stack software engineer based in Gqeberha, South Africa. At IOSYSTEMS I was lead developer on two production systems, owning the architecture, the feature roadmap and the maintenance that comes after launch.",
+      "I work across C#/.NET and TypeScript on the web, Flutter and Kotlin on mobile, and the APIs and databases underneath, including IoT hardware feeding live data into apps. Lately I've been building AI-integrated tools and low-code automation in Zoho Creator."
+    ]
   },
-
+  "disciplines": [
+    { "num": "I", "title": "Web & APIs", "body": "Web applications and the REST APIs behind them, over PostgreSQL, MSSQL and non-relational stores, from architecture through CI/CD.", "stack": "C# / .NET · BLAZOR · ANGULAR · NEXT.JS" },
+    { "num": "II", "title": "Mobile & IoT", "body": "Cross-platform and native mobile apps, including fleet tracking that pairs IoT hardware with a live mobile frontend.", "stack": "FLUTTER · KOTLIN · IOT INTEGRATION" },
+    { "num": "III", "title": "Data & Automation", "body": "Reporting dashboards, low-code workflows with approval routing and escalation, and LLM-powered tooling.", "stack": "POWER BI · ZOHO CREATOR · DELUGE · LLM APIS" }
+  ],
+  "experience": [
+    {
+      "when": "SEPT 2024 TO APR 2026",
+      "title": "Software Engineer",
+      "org": "IOSYSTEMS",
+      "points": [
+        "Lead developer on two production systems, owning architecture, feature delivery and ongoing maintenance.",
+        "Web and mobile applications in C#/.NET, Flutter and Kotlin, with REST APIs over PostgreSQL, MSSQL and non-relational databases.",
+        "Integrated IoT devices into existing application infrastructure."
+      ]
+    },
+    {
+      "when": "NOV 2023 TO SEPT 2024",
+      "title": "Web Developer Intern (Contract)",
+      "org": "Coega Development Corporation",
+      "points": [
+        "Led a full rebuild of the corporate website in Next.js and TypeScript.",
+        "Built Power BI dashboards from internal and external stakeholder data.",
+        "Built a proof-of-concept Python AI chatbot for internal information queries."
+      ]
+    },
+    {
+      "when": "2020 TO 2022",
+      "title": "Diploma in IT & Software Development",
+      "org": "IIE Varsity College",
+      "points": []
+    }
+  ],
   "contact": {
     "email": "Hermankeagan171@gmail.com",
     "links": [
-      { "label": "Email",    "detail": "Hermankeagan171@gmail.com",      "url": "mailto:Hermankeagan171@gmail.com" },
-      { "label": "LinkedIn", "detail": "linkedin.com/in/keagan-herman",   "url": "https://linkedin.com/in/keagan-herman" },
-      { "label": "GitHub",   "detail": "github.com/Keagan-Herman",        "url": "https://github.com/Keagan-Herman" },
-      { "label": "Phone",    "detail": "067 078 5854 · Port Elizabeth, SA",    "url": "tel:0670785854" }
+      { "label": "GitHub: Keagan-Herman", "url": "https://github.com/Keagan-Herman" },
+      { "label": "LinkedIn: keagan-herman", "url": "https://linkedin.com/in/keagan-herman" }
     ]
   }
 }

@@ -1,138 +1,43 @@
-"use client";
-
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import contentData from "@/data/content.json";
-import { Content } from "@/types/content";
-
-const content = contentData as Content;
-
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-const aboutContainerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.8 },
-  },
-};
-
-const aboutLabelVariants = {
-  hidden: { opacity: 0, y: 15 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
-};
-
-const aboutHeadingVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: EASE } },
-};
-
-const aboutCalloutVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: EASE } },
-};
-
-const aboutParagraphVariants = {
-  hidden: { opacity: 0, y: 15 },
-  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: EASE } },
-};
+import content from "@/data/content.json";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 export function AboutSection() {
-  const containerRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
-
-  const yGhost = useTransform(scrollYProgress, [0, 1], [-100, 100]);
+  const { about, disciplines } = content;
 
   return (
-    <section
-      id="about"
-      ref={containerRef}
-      className="relative z-10 bg-ink text-paper py-24 md:py-40 px-8 md:px-24 overflow-hidden"
-    >
-      <div className="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-12 md:gap-24 items-start relative z-10">
-
-        {/* Left — ghost label */}
-        <motion.div
-          style={{ y: yGhost }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <div
-            className="font-playfair font-black leading-[0.85] select-none pointer-events-none"
-            style={{
-              fontSize: "clamp(6rem, 14vw, 14rem)",
-              color: "transparent",
-              WebkitTextStroke: "1px rgba(244,239,228,0.12)",
-              filter: "url(#letterpress)",
-            }}
-            aria-hidden="true"
-          >
-            About
-          </div>
-        </motion.div>
-
-        {/* Right — content */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={aboutContainerVariants}
-        >
-          <motion.span
-            variants={aboutLabelVariants}
-            className="mono-label text-terracotta block mb-6"
-          >
-            Biography
-          </motion.span>
-
-          <motion.h2
-            variants={aboutHeadingVariants}
-            className="font-playfair italic font-normal text-paper leading-[1.1] mb-10 tracking-[-0.02em]"
-            style={{ fontSize: "clamp(1.8rem, 3vw, 3rem)", textWrap: "balance" } as React.CSSProperties}
-          >
-            {content.about.headline}
-          </motion.h2>
-
-          {/* Callout block */}
-          <motion.div
-            variants={aboutCalloutVariants}
-            className="border-t border-b border-paper/10 py-8 mb-12"
-          >
-            <p
-              className="font-playfair italic text-paper leading-[1.3] tracking-tight"
-              style={{ fontSize: "clamp(1.2rem, 1.8vw, 1.7rem)" }}
-            >
-              {content.about.callout}
-            </p>
-          </motion.div>
-
-          {/* Body paragraphs */}
-          <div className="space-y-8">
-            {content.about.body.map((paragraph, i) => (
-              <motion.p
-                variants={aboutParagraphVariants}
-                key={i}
-                className="font-cormorant text-paper/75 leading-[1.9]"
-                style={{ fontSize: "clamp(1.05rem, 1.4vw, 1.25rem)" }}
-              >
-                {i === 0 ? (
-                  <>
-                    <span className="float-left text-[4.5rem] leading-[0.8] font-playfair font-black pr-4 pt-1 text-terracotta select-none">
-                      {paragraph.charAt(0)}
-                    </span>
-                    {paragraph.slice(1)}
-                  </>
-                ) : paragraph}
-              </motion.p>
+    <>
+      <section className="mx-auto max-w-[1240px] px-12 pt-24 pb-24">
+        <SectionLabel numeral="II.">ABOUT · ORIGO</SectionLabel>
+        <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-16">
+          <h1 className="reveal font-display text-[length:clamp(36px,4.2vw,56px)] leading-[1.08] font-medium text-pretty">
+            {about.headline} <em className="text-bronze">{about.headlineEm}</em>
+          </h1>
+          <div className="reveal flex flex-col gap-5 text-[17px] leading-[1.75] text-umber">
+            {about.body.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </motion.div>
-      </div>
-    </section>
+        </div>
+      </section>
+
+      <section aria-label="Disciplines" className="mx-auto max-w-[1240px] px-12 pb-32">
+        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-px overflow-hidden rounded-sm border border-gold bg-gold">
+          {disciplines.map((d) => (
+            <li key={d.num} className="card reveal flex flex-col gap-[18px] bg-parchment px-9 py-10">
+              <div className="flex items-center justify-between">
+                <span className="font-label text-[13px] tracking-[0.24em] text-rust">ARS {d.num}</span>
+                <svg className="card-glyph" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+                  <circle cx="20" cy="20" r="19" className="fill-none stroke-brass" />
+                  <path d="M20 4 L22 18 L36 20 L22 22 L20 36 L18 22 L4 20 L18 18 Z" className="fill-bronze" />
+                </svg>
+              </div>
+              <h3 className="font-display text-[34px] font-medium">{d.title}</h3>
+              <p className="text-[15px] leading-relaxed text-umber">{d.body}</p>
+              <span className="font-label text-xs tracking-[0.16em] text-bronze">{d.stack}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }

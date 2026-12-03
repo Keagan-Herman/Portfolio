@@ -16,16 +16,17 @@ No test suite is configured.
 
 ## Architecture
 
-Single-page portfolio: **Next.js 15+ App Router** + **TypeScript** + **Tailwind CSS v4** + **Framer Motion**.
+Multi-page portfolio: **Next.js 15+ App Router** + **TypeScript** + **Tailwind CSS v4** + **Framer Motion**. Routes: `/`, `/work`, `/work/[id]`, `/about`, `/contact`. Page transitions and the shared project device frame (`layoutId`) live in `src/components/layout/PageTransition.tsx` and `src/components/ui/DeviceFrame.tsx`. Ambient motion (stars, wheel, marquee) is still CSS keyframes plus `HeroWheel`.
 
-All content (bio, skills, experience, projects, education, contact) lives in `src/data/content.json`, typed by `src/types/content.ts`. Section components import directly from JSON — no API, no server fetches.
+All content lives in `src/data/content.json`, typed by `src/types/content.ts`. Section components import directly from JSON, no API, no server fetches. Project screenshots live in `public/projects/`.
 
-`src/app/page.tsx` stacks sections in order: Hero → About → Skills → Experience → Projects → Education → Contact → Colophon. Layout chrome (cursor, SVG filters, paper texture, section indicator) is mounted once in `src/app/layout.tsx`.
+`src/app/layout.tsx` wraps every page in `SiteNav`, `PageTransition` and `SiteFooter`. Home is Hero + TechMarquee, Work is the project list, project pages are `work/[id]`, About is About + disciplines + Experience, Contact is the dark contact section.
 
-Tailwind v4 is configured via CSS `@theme` in `src/app/globals.css` — no `tailwind.config.*`. Tokens: `paper` (#f4efe4), `ink` (#111009), `terracotta` (#c8381a); fonts `--font-playfair` / `--font-cormorant` / `--font-dm-mono`. Use `cn()` from `src/lib/utils.ts` for class composition.
+Tailwind v4 is configured via CSS `@theme inline` in `src/app/globals.css`, no `tailwind.config.*`. Tokens: `ink`, `parchment`, `sand`, `gold`, `brass`, `bronze`, `umber`, `rust`, `ember`; fonts `font-display` (Cormorant Garamond), `font-label` (Cinzel), `font-sans` (Inter). Use `cn()` from `src/lib/utils.ts` for class composition.
 
 ## Design constraints
 
-- `h1`/`h2`/`h3`/`.hollow-text` have `filter: url(#ink-bleed)` — SVG filter injected by `GlobalFilters`. Don't inline-override it.
-- Ruled-line background (`div.ruled-background` at `z-0`, opacity 0.08) is intentional — don't remove.
-- `prefers-reduced-motion` is handled globally in `globals.css`; Framer Motion animations must respect it.
+- Direction is the "Observatorium" star-chart design (dark charcoal hero, parchment sections, gold and brass accents, Roman numeral section labels). Source of truth is the design canvas it was ported from.
+- Use token classes, not raw hex, in components.
+- Scroll reveals use the `.reveal` class (CSS `animation-timeline: view()`), progressive enhancement only.
+- `prefers-reduced-motion` is handled globally in `globals.css` (animations and transitions off) and in `HeroWheel`.

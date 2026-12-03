@@ -2,25 +2,22 @@
 
 A data-driven portfolio built with a focus on editorial design, high-performance interactions, and clean architecture.
 
-## ✒️ Design Philosophy
-This project embraces an **Editorial/Print aesthetic**, drawing inspiration from high-end typography and minimalist layouts.
-- **Typography:** Utilizes Playfair Display for hollow headlines, Cormorant Garamond for elegant body text, and DM Mono for technical details.
-- **Color Palette:** A warm "Ink on Paper" experience featuring:
-  - **Paper:** `#f4efe4` (Warm Cream)
-  - **Ink:** `#111009` (Deep Charcoal)
-  - **Accent:** `#c8381a` (Terracotta)
-- **Tensions:** Intentional design choices like high stroke contrast and non-standard letter-spacing create a unique visual rhythm.
+## Design Philosophy
+The **Observatorium** direction: a star-chart and astrolabe theme in gold and brass on charcoal and parchment.
+- **Typography:** Cormorant Garamond for display, Cinzel for small-caps labels, Inter for body.
+- **Colour:** ink `#231e11`, parchment `#f5efd8`, gold `#dcc89a`, brass `#b69a67`, ember accent `#c4573a`.
+- **Motion:** CSS keyframes and scroll-driven reveals, all off under `prefers-reduced-motion`.
 
 ## 🛠️ Tech Stack
 - **Framework:** Next.js 15+ (App Router)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS v4 (configured via CSS `@theme`)
-- **Animations:** Framer Motion
+- **Animations:** Framer Motion (page and shared-element transitions) plus CSS keyframes
 - **Data:** Managed via `src/data/content.json` for easy updates.
 
 ## ✨ Key Features
-- **Custom Cursor:** A dual-element cursor (solid dot + lagging spring-ring) with a multiply blend mode.
-- **Editorial Layout:** Fixed horizontal ruled lines and large ghost numerals for section anchors.
+- **Astrolabe hero:** Rotating star-chart wheel with a light mouse parallax.
+- **Scroll reveals:** Pure CSS, no JS.
 - **Data-Driven:** All professional experience, skills, and projects are centralized in a single JSON schema.
 - **Responsive & Performant:** Optimized for all devices while maintaining the core design integrity.
 
