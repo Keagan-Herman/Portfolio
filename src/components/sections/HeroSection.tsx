@@ -1,116 +1,97 @@
-"use client";
+import Link from "next/link";
 
-import { motion } from "framer-motion";
-import contentData from "@/data/content.json";
-import { Content } from "@/types/content";
+import content from "@/data/content.json";
+import { HeroIntro } from "@/components/sections/HeroIntro";
+import { HeroWheel } from "@/components/sections/HeroWheel";
 
-const content = contentData as Content;
-
-const SPRING = { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const };
+// Seeded so server and client render identical stars.
+const STARS = (() => {
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  return Array.from({ length: 70 }, () => ({
+    x: (rnd() * 100).toFixed(2),
+    y: (rnd() * 100).toFixed(2),
+    size: rnd() > 0.85 ? 3 : rnd() > 0.5 ? 2 : 1,
+    delay: (rnd() * 4).toFixed(2),
+  }));
+})();
 
 export function HeroSection() {
+  const { name, location, availability, intro } = content;
+
   return (
-    <header id="hero" className="relative z-10 min-h-screen grid grid-rows-[1fr_auto] px-8 md:px-24">
-      {/* Main content */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-0 items-end pb-12 pt-16">
-        {/* Left — name + CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...SPRING, delay: 0.1 }}
-          className="pr-0 md:pr-12"
-        >
-          <div className="flex items-center gap-4 mb-10">
-            <div className="w-10 h-px bg-terracotta" />
-            <span className="mono-label opacity-45">Full-Stack Software Engineer</span>
-          </div>
-
-          <h1
-            className="font-playfair font-bold leading-[0.88] tracking-[-0.03em] mb-4"
-            style={{ fontSize: "clamp(5rem, 12vw, 12rem)" }}
-          >
-            <span className="block">{content.firstName}</span>
-            <span className="hollow-text block">{content.lastName}</span>
-          </h1>
-
-          <p
-            className="font-playfair italic opacity-45 mb-10"
-            style={{ fontSize: "clamp(1.2rem, 2.5vw, 2rem)" }}
-          >
-            {content.role}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="#projects"
-              className="mono-label px-8 py-3 bg-terracotta text-paper border border-terracotta hover:bg-ink hover:border-ink transition-colors duration-200"
-            >
-              View Projects
-            </a>
-            <a
-              href="#contact"
-              className="mono-label px-8 py-3 border border-ink/20 hover:border-ink transition-colors duration-200"
-            >
-              Get in Touch
-            </a>
-          </div>
-        </motion.div>
-
-        {/* Right — summary + stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...SPRING, delay: 0.3 }}
-          className="border-l border-ink/10 pl-8 md:pl-16 mt-12 md:mt-0"
-        >
-          <p
-            className="font-cormorant opacity-75 leading-[1.75] mb-12"
-            style={{ fontSize: "clamp(1.1rem, 1.6vw, 1.35rem)" }}
-          >
-            {content.summary}
-          </p>
-
-          <div className="grid grid-cols-2 gap-6">
-            {[
-              { num: "2+",   label: "Years Production Experience" },
-              { num: "200+", label: "Institutions Served" },
-              { num: "5",    label: "Live Projects Shipped" },
-              { num: "Full", label: "Stack, Front to Back" },
-            ].map(({ num, label }) => (
-              <div key={label} className="border-t-2 border-terracotta pt-4">
-                <div
-                  className="font-playfair font-bold leading-none mb-1"
-                  style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)" }}
-                >
-                  {num}
-                </div>
-                <div className="mono-label opacity-40">{label}</div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+    <section className="hero-intro relative min-h-[760px] overflow-hidden bg-ink text-parchment">
+      <HeroIntro />
+      {STARS.map((s, i) => (
+        <span
+          key={i}
+          aria-hidden="true"
+          className="idle anim-twinkle absolute rounded-full bg-parchment"
+          style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.size, height: s.size, animationDelay: `${s.delay}s` }}
+        />
+      ))}
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 left-7 hidden -translate-y-1/2 rotate-180 font-label text-[11px] tracking-[0.4em] text-brass [writing-mode:vertical-rl] min-[821px]:block"
+      >
+        PER ASPERA AD ASTRA
+      </div>
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 right-7 hidden -translate-y-1/2 font-label text-[11px] tracking-[0.4em] text-brass [writing-mode:vertical-rl] min-[821px]:block"
+      >
+        ARS LONGA · VITA BREVIS
       </div>
 
-      {/* Bottom bar */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8, duration: 0.6 }}
-        className="flex items-center justify-between py-6 border-t border-ink/10"
-      >
-        <div className="flex gap-8">
-          {content.contact.links.map((link) => (
-            <a
-              key={link.label}
-              href={link.url}
-              className="mono-label opacity-40 hover:opacity-100 transition-opacity"
-            >
-              {link.label}
-            </a>
-          ))}
+      <div className="relative mx-auto max-w-[1240px] px-6 min-[821px]:px-12">
+        <div className="grid items-center gap-12 pt-16 pb-10 min-[821px]:grid-cols-[minmax(0,1fr)_var(--wheel)] min-[821px]:pt-12">
+          <div className="relative z-10 order-2 flex flex-col gap-7 min-[821px]:order-1">
+            <div className="hi-eyebrow flex flex-wrap items-center gap-x-6 gap-y-3.5">
+              <span className="flex items-center gap-2.5 rounded-full border border-umber px-4 py-2 text-[13px] text-parchment">
+                <span className="idle anim-pulse size-2 rounded-full bg-ember shadow-[0_0_12px_var(--color-ember)]" />
+                {availability}
+              </span>
+              <span className="font-label text-xs tracking-[0.32em] text-brass">MMXXVI · THE PORTFOLIO OF</span>
+            </div>
+            <h1 className="font-display text-[length:clamp(72px,10vw,148px)] leading-[0.86] font-medium tracking-[-0.02em]">
+              <span className="-mx-[0.06em] -mb-[0.14em] block overflow-hidden px-[0.06em] pb-[0.14em]">
+                <span className="hi-line1 block">{name.first}</span>
+              </span>{" "}
+              <span className="-mx-[0.06em] -mb-[0.14em] block overflow-hidden px-[0.06em] pb-[0.14em]">
+                <span className="hi-line2 block">
+                  <em className="font-normal text-gold">{name.last}</em>
+                  <span className="text-ember">.</span>
+                </span>
+              </span>
+            </h1>
+            <p className="hi-sub max-w-[480px] text-lg leading-relaxed text-gold">{intro}</p>
+            <div className="hi-sub hi-cta flex flex-wrap gap-3.5">
+              <Link href="/work" className="lift flex items-center gap-3 rounded-full bg-parchment px-7 py-4 text-[15px] font-medium text-ink no-underline">
+                View the works
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                  <path d="M7 1 V13 M2 8 L7 13 L12 8" className="fill-none stroke-ink" strokeWidth="1.4" />
+                </svg>
+              </Link>
+              <Link href="/contact" className="lift flex items-center rounded-full border border-bronze px-7 py-4 text-[15px] text-parchment no-underline">
+                Contact me
+              </Link>
+            </div>
+          </div>
+          <div className="order-1 justify-self-center min-[821px]:order-2">
+            <HeroWheel />
+          </div>
         </div>
-        <span className="mono-label opacity-30">Cape Town, South Africa</span>
-      </motion.div>
-    </header>
+
+        <div className="flex flex-wrap items-end justify-between gap-6 border-t border-brass/30 pt-8 pb-12 font-label text-xs tracking-[0.24em] text-brass">
+          <span>{location.toUpperCase()}</span>
+          <span aria-hidden="true" className="flex items-center gap-3.5">
+            DESCEND
+            <span className="relative h-12 w-px bg-brass/30">
+              <span className="anim-drop absolute inset-0 bg-gold" />
+            </span>
+          </span>
+        </div>
+      </div>
+    </section>
   );
 }

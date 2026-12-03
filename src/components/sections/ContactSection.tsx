@@ -1,88 +1,47 @@
-"use client";
-
-import { motion } from "framer-motion";
-import contentData from "@/data/content.json";
-import { Content } from "@/types/content";
-
-const content = contentData as Content;
+import content from "@/data/content.json";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 export function ContactSection() {
+  const { email, links } = content.contact;
+
   return (
-    <section id="contact" className="relative z-10 py-24 md:py-40 px-8 md:px-24">
-      <div className="max-w-screen-xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-start">
-
-          {/* Left — headline */}
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <h2
-              className="font-playfair font-black leading-[0.88] tracking-[-0.02em]"
-              style={{ fontSize: "clamp(3rem, 8vw, 8rem)" }}
-            >
-              Let&apos;s
-              <span
-                className="block"
-                style={{
-                  color: "transparent",
-                  WebkitTextStroke: "2px var(--color-ink)",
-                }}
-              >
-                work.
-              </span>
-            </h2>
-            <p className="font-playfair italic opacity-50 mt-6" style={{ fontSize: "1.2rem" }}>
-              Open to new roles, freelance work, and interesting problems.
-            </p>
-          </motion.div>
-
-          {/* Right — link list */}
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-          >
-            {content.contact.links.map((link) => (
-              <a
-                key={link.label}
-                href={link.url}
-                className="group relative flex items-center justify-between py-6
-                           border-b border-ink/10 first:border-t first:border-ink/10
-                           hover:pl-5 transition-all duration-200"
-                data-hover
-              >
-                {/* Left accent bar */}
-                <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-terracotta scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top" />
-
-                <div>
-                  <div
-                    className="font-playfair font-bold leading-none"
-                    style={{ fontSize: "1.6rem" }}
-                  >
-                    {link.label}
-                  </div>
-                  <div className="mono-label opacity-35 mt-1">{link.detail}</div>
-                </div>
-
-                <span className="text-xl opacity-20 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-200">
-                  ↗
-                </span>
+    <section className="relative overflow-hidden bg-ink text-parchment">
+      <svg
+        className="anim-spin absolute -top-[120px] -right-[220px] size-[760px] opacity-35"
+        viewBox="0 0 600 600"
+        aria-hidden="true"
+      >
+        <circle cx="300" cy="300" r="290" className="fill-none stroke-bronze" />
+        <circle cx="300" cy="300" r="270" className="fill-none stroke-bronze" strokeWidth="14" strokeDasharray="1 7" />
+        <circle cx="300" cy="300" r="190" className="fill-none stroke-bronze" strokeDasharray="3 10" />
+        <path d="M300 10 V590 M10 300 H590" className="stroke-umber" />
+      </svg>
+      <div className="relative mx-auto flex max-w-[1240px] flex-col gap-10 px-12 pt-24 pb-24">
+        <SectionLabel numeral="IV." tone="dark">CONTACT · NUNTIUS</SectionLabel>
+        <h1 className="reveal font-display text-[length:clamp(56px,8vw,120px)] leading-[0.9] font-medium">
+          Let&apos;s chart
+          <br />
+          <em className="text-gold">what comes next</em>
+          <span className="text-ember">.</span>
+        </h1>
+        <p className="reveal max-w-[560px] text-lg leading-relaxed text-gold">
+          I&apos;m open to full-time developer roles. If your team is hiring, I&apos;d like to hear about it.
+        </p>
+        <a
+          href={`mailto:${email}`}
+          className="reveal link-underline self-start pb-1.5 font-display text-[length:clamp(28px,3.4vw,44px)] text-gold no-underline italic"
+        >
+          {email}
+        </a>
+        <ul className="reveal flex flex-wrap gap-3">
+          {links.map((link) => (
+            <li key={link.url}>
+              <a href={link.url} className="lift flex items-center rounded-full border border-bronze px-6 py-3.5 text-sm text-parchment no-underline">
+                {link.label}
               </a>
-            ))}
-          </motion.div>
-
-        </div>
-      </div>
-
-      {/* Footer bar */}
-      <div className="mt-24 pt-6 border-t-2 border-terracotta flex flex-col md:flex-row items-center justify-between gap-4 bg-ink text-paper px-8 py-6 -mx-8 md:-mx-24">
-        <span className="font-playfair font-bold text-lg">{content.firstName} {content.lastName}</span>
-        <span className="mono-label opacity-25">© 2026 — All rights reserved</span>
-        <span className="mono-label opacity-20">React · TypeScript · Next.js · Vercel</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -1,129 +1,56 @@
-"use client";
+import Link from "next/link";
 
-import { motion } from "framer-motion";
-import contentData from "@/data/content.json";
-import { Content } from "@/types/content";
-
-const content = contentData as Content;
+import { DeviceFrame } from "@/components/ui/DeviceFrame";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { Sparkle } from "@/components/ui/Sparkle";
+import { projects } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="relative z-10 py-24 md:py-40 px-8 md:px-24">
-      <div className="max-w-screen-xl mx-auto">
-
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-ink/10 pb-8 mb-4"
-        >
-          <h2
-            className="font-playfair font-bold leading-[0.9] tracking-[-0.01em]"
-            style={{ fontSize: "clamp(3rem, 7vw, 7rem)" }}
-          >
-            Notable<br />
-            <em className="font-normal">Projects</em>
-          </h2>
-          <p className="font-cormorant opacity-50 max-w-xs" style={{ fontSize: "0.95rem", lineHeight: 1.65 }}>
-            Built to push limits. Each one demonstrates something a tutorial can&apos;t teach.
+    <section className="bg-sand">
+      <div className="mx-auto max-w-[1240px] px-12 pt-24 pb-24">
+        <div className="flex flex-wrap items-end justify-between gap-8">
+          <div className="flex flex-col gap-6">
+            <SectionLabel numeral="I.">SELECTED WORK · OPERA</SectionLabel>
+            <h1 className="reveal font-display text-[length:clamp(48px,6vw,88px)] leading-[0.95] font-medium">
+              Three works,
+              <br />
+              <em className="text-bronze">three constellations.</em>
+            </h1>
+          </div>
+          <p className="reveal flex max-w-[340px] items-start gap-3 text-[15px] leading-[1.7] text-umber">
+            <Sparkle size={14} className="mt-1.5 text-rust" />
+            Each project is named for the constellation it resembles. Open one to see it up close.
           </p>
-        </motion.div>
-
-        {/* Project list */}
-        {content.projects.map((project, i) => {
-          const isLinked = !!project.url && project.url !== "#";
-          const Wrapper = isLinked ? "a" : "div";
-          const wrapperProps = isLinked
-            ? { href: project.url, target: "_blank", rel: "noopener noreferrer" }
-            : {};
-
-          return (
-            <motion.div
+        </div>
+        <ul className="mt-16 flex flex-col">
+          {projects.map((project, index) => (
+            <li
               key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: i * 0.05 }}
+              className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,480px),1fr))] items-center gap-16 border-t border-brass py-16"
             >
-              <Wrapper
-                {...wrapperProps}
-                className="group grid grid-cols-[80px_1fr] md:grid-cols-[100px_1fr] border-t border-ink/10
-                           hover:bg-[#ece6d8] transition-colors duration-200 cursor-pointer"
-                data-hover
+              <Link
+                href={`/work/${project.id}`}
+                aria-label={`Open ${project.title}`}
+                className={cn("block", index % 2 === 1 && "min-[1100px]:order-2")}
               >
-                {/* Number column */}
-                <div className="border-r border-ink/10 flex flex-col items-end justify-start p-4 md:p-6 pt-8">
-                  <span
-                    className="font-playfair font-black opacity-10"
-                    style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)", lineHeight: 1 }}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-
-                {/* Body */}
-                <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 p-6 md:p-8 items-start">
-                  <div>
-                    <h3
-                      className="font-playfair font-bold leading-none mb-2 group-hover:text-terracotta transition-colors duration-200"
-                      style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)" }}
-                    >
-                      {project.name}
-                    </h3>
-                    <p className="font-playfair italic opacity-50 mb-4" style={{ fontSize: "1rem" }}>
-                      {project.tagline}
-                    </p>
-                    <p className="font-cormorant opacity-65 max-w-2xl mb-6" style={{ fontSize: "0.95rem", lineHeight: 1.7 }}>
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="mono-label border border-ink/20 px-2 py-1 opacity-60"
-                          style={{ fontSize: "0.58rem" }}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Meta */}
-                  <div className="flex flex-col items-end gap-3 min-w-[120px]">
-                    <span
-                      className="mono-label px-3 py-1"
-                      style={{
-                        backgroundColor: project.status === "In Dev"
-                          ? "rgba(17,16,9,0.06)"
-                          : "rgba(200,56,26,0.12)",
-                        color: project.status === "In Dev"
-                          ? "rgba(17,16,9,0.4)"
-                          : "var(--color-terracotta)",
-                      }}
-                    >
-                      {project.status}
-                    </span>
-                    <span className="mono-label opacity-30 text-right" style={{ fontSize: "0.58rem" }}>
-                      {project.tags[0]}
-                    </span>
-                    <span
-                      className="text-xl opacity-20 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-200"
-                      style={{ opacity: isLinked ? undefined : 0.04 }}
-                    >
-                      ↗
-                    </span>
-                  </div>
-                </div>
-              </Wrapper>
-            </motion.div>
-          );
-        })}
-
-        {/* Close the list */}
-        <div className="border-t border-ink/10" />
+                <DeviceFrame project={project} priority={index === 0} />
+              </Link>
+              <div className="reveal flex flex-col gap-5">
+                <span className="font-label text-xs tracking-[0.28em] text-rust">OPUS {project.num} · {project.sign}</span>
+                <h2 className="font-display text-[length:clamp(40px,4.6vw,64px)] leading-[0.95] font-medium">{project.title}</h2>
+                <span className="font-display text-[22px] text-bronze italic">{project.kind}</span>
+                <Link
+                  href={`/work/${project.id}`}
+                  className="lift mt-2 flex items-center gap-2.5 self-start rounded-full bg-ink px-[22px] py-3.5 text-sm font-medium text-parchment no-underline"
+                >
+                  View project
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

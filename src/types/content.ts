@@ -1,69 +1,48 @@
-// ─── Skill Groups ────────────────────────────────────────────────────────────
-export interface SkillGroup {
-  id: string;
-  number: string;
-  title: string;
-  subtitle: string;
-  tags: string[];
-}
-
-// ─── Experience ──────────────────────────────────────────────────────────────
-export interface ExperienceItem {
-  company: string;
-  role: string;
-  period: string;
-  description: string;
-  highlights: string[];
-}
-
-// ─── Projects ────────────────────────────────────────────────────────────────
-export interface ProjectItem {
-  id: string;
-  name: string;
-  tagline: string;
-  description: string;
-  tags: string[];
-  status: "Live" | "In Dev" | "Production";
-  url?: string;
-}
-
-// ─── Education ───────────────────────────────────────────────────────────────
-export interface EducationItem {
-  institution: string;
-  degree: string;
-  period: string;
-  ethos: string;
-}
-
-// ─── About ───────────────────────────────────────────────────────────────────
-export interface About {
-  headline: string;
-  callout: string;
-  body: string[];
-}
-
-// ─── Contact ─────────────────────────────────────────────────────────────────
-export interface ContactLink {
-  label: string;
-  detail: string;
+export interface Link {
   url: string;
+  label: string;
 }
 
-export interface Contact {
-  email: string;
-  links: ContactLink[];
+export interface Project {
+  id: string;
+  num: string;
+  sign: string;
+  title: string;
+  kind: string;
+  description: string;
+  tags: string[];
+  outcome: string | null;
+  repo: Link | null;
+  site: Link;
+  screenshot: string | null;
+  gallery: { title: string; src: string }[];
+  placeholder: { text: string; tint: string; line: string; label: string } | null;
 }
 
-// ─── Root ────────────────────────────────────────────────────────────────────
+export interface Discipline {
+  num: string;
+  title: string;
+  body: string;
+  stack: string;
+}
+
+export interface Role {
+  when: string;
+  title: string;
+  org: string;
+  points: string[];
+}
+
 export interface Content {
-  firstName: string;
-  lastName: string;
+  name: { first: string; last: string };
   role: string;
-  summary: string;
-  about: About;
-  skills: SkillGroup[];
-  experience: ExperienceItem[];
-  projects: ProjectItem[];
-  education: EducationItem;
-  contact: Contact;
+  location: string;
+  availability: string;
+  intro: string;
+  tech: string[];
+  projects: Project[];
+  about: { headline: string; headlineEm: string; body: string[] };
+  disciplines: Discipline[];
+  experience: Role[];
+  contact: { email: string; links: Link[] };
 }
