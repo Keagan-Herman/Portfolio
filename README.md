@@ -1,12 +1,12 @@
 # Keagan Herman | Full-Stack Software Engineer
 
-A data-driven portfolio built with a focus on editorial design, high-performance interactions, and clean architecture.
+A multi-page, data-driven portfolio (Home, Work, About, Contact) built around the Observatorium star-chart design.
 
 ## Design Philosophy
 The **Observatorium** direction: a star-chart and astrolabe theme in gold and brass on charcoal and parchment.
 - **Typography:** Cormorant Garamond for display, Cinzel for small-caps labels, Inter for body.
 - **Colour:** ink `#231e11`, parchment `#f5efd8`, gold `#dcc89a`, brass `#b69a67`, ember accent `#c4573a`.
-- **Motion:** CSS keyframes and scroll-driven reveals, all off under `prefers-reduced-motion`.
+- **Motion:** Framer Motion page and shared-element transitions, CSS keyframes and scroll-driven reveals, all off under `prefers-reduced-motion`.
 
 ## 🛠️ Tech Stack
 - **Framework:** Next.js 15+ (App Router)
@@ -16,10 +16,12 @@ The **Observatorium** direction: a star-chart and astrolabe theme in gold and br
 - **Data:** Managed via `src/data/content.json` for easy updates.
 
 ## ✨ Key Features
-- **Astrolabe hero:** Rotating star-chart wheel with a light mouse parallax.
+- **Multi-page routes:** `/`, `/work`, `/work/[id]`, `/about`, `/contact`, with animated page transitions and a shared project device frame.
+- **Eclipse hero intro:** CSS-only astrolabe intro under 3 seconds. It plays once per session and is skippable by click, key, scroll or the Skip intro button. Reduced motion shows the final state.
+- **Project galleries:** Each project page has a viewfinder flip carousel of screenshots.
 - **Scroll reveals:** Pure CSS, no JS.
-- **Data-Driven:** All professional experience, skills, and projects are centralized in a single JSON schema.
-- **Responsive & Performant:** Optimized for all devices while maintaining the core design integrity.
+- **Data-driven:** Experience, projects and galleries live in a single JSON schema.
+- **Responsive:** Checked down to 320px wide.
 
 ## 🚀 Getting Started
 
@@ -45,8 +47,11 @@ npm run build
 ```
 
 ## 📂 Project Structure
-- `src/app/`: Next.js App Router and global styles.
-- `src/components/`: Reusable UI components and section-specific layouts.
+- `src/app/`: Routes (`work`, `about`, `contact`), root layout and global styles.
+- `src/components/layout/`: Nav, footer and page transitions.
+- `src/components/sections/`: Page sections, including the hero intro.
+- `src/components/ui/`: Device frame, carousel and small shared pieces.
+- `public/projects/`: Project screenshots.
 - `src/data/`: Centralized content (`content.json`).
 - `src/types/`: TypeScript definitions for the content schema.
 
