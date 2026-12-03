@@ -65,14 +65,18 @@
       "sign": "PYXIS, THE COMPASS",
       "title": "JobHunter",
       "kind": "AI job-matching platform, personal project",
-      "description": "A full-stack job-hunting platform I built and run for myself. It pulls listings, scores each one against my personal profile, drafts tailored cover letters with an LLM and tracks every application through a pipeline. Live in production and in active use.",
-      "tags": ["Next.js", "TypeScript", "Supabase", "Groq API", "Resend", "Vercel"],
-      "outcome": null,
-      "repo": null,
-      "site": null,
-      "screenshot": null,
-      "gallery": [],
-      "placeholder": { "text": "PRIVATE BUILD", "tint": "#1a1626", "line": "#7a5ca8", "label": "#d2b8f5" }
+      "description": "A local-first, single-user job-hunting tool I built and run for myself. Import a CV, then it scans Adzuna and JSearch, scores each listing against your profile, drafts a tailored cover letter with an LLM and tracks every application through a pipeline. The live demo needs no sign-up: try it with a sample CV.",
+      "tags": ["Next.js", "TypeScript", "SQLite", "Turso", "Drizzle", "Groq API", "Resend", "Vercel"],
+      "outcome": "A single scan pulled 60 listings and saved the 12 best matches, each scored against the profile.",
+      "repo": { "url": "https://github.com/Keagan-Herman/jobhunter", "label": "View on GitHub" },
+      "site": { "url": "https://jobhunter-amber.vercel.app/", "label": "Live demo" },
+      "screenshot": "/projects/jobhunter-desktop.png",
+      "gallery": [
+        { "title": "Listing match breakdown", "src": "/projects/jobhunter-1.png" },
+        { "title": "AI cover letter draft", "src": "/projects/jobhunter-2.png" },
+        { "title": "Dashboard on mobile", "src": "/projects/jobhunter-4.png" }
+      ],
+      "placeholder": null
     }
   ],
   "about": {
