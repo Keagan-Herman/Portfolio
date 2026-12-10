@@ -77,6 +77,25 @@
         { "title": "Dashboard on mobile", "src": "/projects/jobhunter-4.png" }
       ],
       "placeholder": null
+    },
+    {
+      "id": "personal-os",
+      "num": "V",
+      "sign": "ARA, THE ALTAR",
+      "title": "Personal OS",
+      "kind": "Private single-user workspace, personal project",
+      "description": "A private workspace that runs my work and life in one place: tasks, projects, contacts and CRM, a read-only Gmail inbox, subscriptions and expenses in ZAR, career tracking and a local AI Brain that answers questions about my own data with cited sources. Built for one person: no public sign-up, Gmail is read-only and the AI never changes a record without my approval.",
+      "tags": ["Angular", "TypeScript", "Tailwind", "FastAPI", "Python", "Supabase", "Ollama"],
+      "outcome": "Runs a local AI on Ollama (no paid provider), with row level security and an audit trail written by the database.",
+      "repo": null,
+      "site": null,
+      "screenshot": "/projects/personal-os-1.jpg",
+      "gallery": [
+        { "title": "Command Centre with insights", "src": "/projects/personal-os-1.jpg" },
+        { "title": "Projects with progress", "src": "/projects/personal-os-2.jpg" },
+        { "title": "Tasks list (demo data)", "src": "/projects/personal-os-3.jpg" }
+      ],
+      "placeholder": null
     }
   ],
   "about": {
