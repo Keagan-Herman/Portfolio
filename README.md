@@ -2,6 +2,12 @@
 
 A multi-page, data-driven portfolio (Home, Work, About, Contact) built around the Observatorium star-chart design.
 
+## What it is
+A multi-page portfolio site (Home, Work, About, Contact) built with Next.js, TypeScript and Tailwind. Experience and projects are driven by a single JSON file, with animated page transitions and per-project screenshot galleries.
+
+## Who it is for
+Hiring managers and recruiters deciding whether to shortlist a full-stack engineer.
+
 ## Design Philosophy
 The **Observatorium** direction: a star-chart and astrolabe theme in gold and brass on charcoal and parchment.
 - **Typography:** Cormorant Garamond for display, Cinzel for small-caps labels, Inter for body.
